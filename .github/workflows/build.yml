@@ -4,15 +4,28 @@ on:
   workflow_dispatch:
 
 jobs:
-  build:
+  upload-module:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-
-      - name: Get driver source
+      - name: Clone driver
         run: |
-          git clone --depth 1 --branch android15-6.6 https://android.googlesource.com/kernel/common kernel
-          cp -r kernel/drivers/net/wireless/realtek/rtl8xxxu/ rtl8xxxu/
+          git clone --depth 1 https://github.com/lwfinger/rtl8xxxu.git rtl8xxxu
+      - name: Upload
+        uses: actions/upload-artifact@v4
+        with:
+          name: rtl8xxxu
+          path: rtl8xxxu/
+
+  build-module:
+    needs: upload-module
+    runs-on: ubuntu-24.04
+    steps:
+      - name: Download module source
+        uses: actions/download-artifact@v4
+        with:
+          name: rtl8xxxu
+          path: rtl8xxxu
 
       - uses: feicong/android-kernel-build-action@v2
         with:
@@ -22,7 +35,8 @@ jobs:
           module-name: rtl8xxxu
           registry: ghcr
 
-      - uses: actions/upload-artifact@v4
+      - name: Upload .ko
+        uses: actions/upload-artifact@v4
         with:
           name: rtl8xxxu-ko
           path: "rtl8xxxu/*.ko"   
