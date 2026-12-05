@@ -1,0 +1,28 @@
+name: Build rtl8xxxu
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Get driver source
+        run: |
+          git clone --depth 1 --branch android15-6.6 https://android.googlesource.com/kernel/common kernel
+          cp -r kernel/drivers/net/wireless/realtek/rtl8xxxu/ rtl8xxxu/
+
+      - uses: feicong/android-kernel-build-action@v2
+        with:
+          tag: android15-6.6
+          arch: aarch64
+          module-path: rtl8xxxu
+          module-name: rtl8xxxu
+          registry: ghcr
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rtl8xxxu-ko
+          path: "rtl8xxxu/*.ko"   
