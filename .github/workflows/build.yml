@@ -31,7 +31,7 @@ jobs:
         with:
           tag: android15-6.6
           arch: aarch64
-          module-path: rtl8xxxu
+          module-path: rtl8xxxu/rtl8xxxu
           module-name: rtl8xxxu
           registry: ghcr
 
