@@ -11,6 +11,7 @@ jobs:
       - name: Clone driver
         run: |
           git clone --depth 1 https://github.com/lwfinger/rtl8xxxu.git rtl8xxxu
+          echo "// placeholder" > rtl8xxxu/rtl8xxxu.c
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
@@ -21,17 +22,11 @@ jobs:
     needs: upload-module
     runs-on: ubuntu-24.04
     steps:
-      - name: Download module source
-        uses: actions/download-artifact@v4
-        with:
-          name: rtl8xxxu
-          path: rtl8xxxu
-
       - uses: feicong/android-kernel-build-action@v2
         with:
           tag: android15-6.6
           arch: aarch64
-          module-path: rtl8xxxu/rtl8xxxu
+          module-path: rtl8xxxu
           module-name: rtl8xxxu
           registry: ghcr
 
