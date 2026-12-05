@@ -12,6 +12,7 @@ jobs:
         run: |
           git clone --depth 1 https://github.com/lwfinger/rtl8xxxu.git rtl8xxxu
           echo "// placeholder" > rtl8xxxu/rtl8xxxu.c
+          sed -i 's/rtl8xxxu_git/rtl8xxxu/g' rtl8xxxu/Makefile
       - name: Upload
         uses: actions/upload-artifact@v4
         with:
